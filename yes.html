@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentiness</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic:wght@100..400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+         <div class="flex-container">
+            <h1 class="header">YEHEYYYYY!!</h1>
+            <h3>My reaction right now</h3>
+              <img src="./img/Happy Happy Happy Dancing GIF.gif" alt="me gives flower" class="imagegif">
+              <h2>Let's hang outt</h2>
+           
+              <div class="button">
+                <a href="./kariktan.html"><button class="yes">SUREEE My Valentine</button></a>
+                <button class="no">No</button>
+                
+              </div>
+         </div>
+
+    </div>
+    <script>
+      const noButton = document.querySelector(".no");
+
+      if (noButton) {
+        noButton.addEventListener("click", () => {
+          const styles = window.getComputedStyle(noButton);
+          const paddingY = parseFloat(styles.paddingTop) || 0;
+          const paddingX = parseFloat(styles.paddingLeft) || 0;
+          const nextPaddingY = Math.max(0, paddingY - 1);
+          const nextPaddingX = Math.max(0, paddingX - 1);
+          noButton.style.padding = `${nextPaddingY}px ${nextPaddingX}px`;
+
+          if (nextPaddingY === 0 && nextPaddingX === 0) {
+            noButton.style.display = "none";
+          }
+        });
+      }
+    </script>
+</body>
+</html>
